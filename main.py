@@ -1,13 +1,12 @@
-import json,os
-g=os.getenv
-s,d=[g(f"MAKEFUN_{x}_DIR")or"/"+x.lower()for x in("INPUT","OUTPUT")]
-n=os.listdir(s)[0]
-R=open(f"{s}/{n}","rb").read().decode().split("\n")
-k=R[0].split(".")
-f=open(f"{d}/{n[:-2]}out","w",encoding="utf8")
-for l in R[1:-1]:
- v=json.loads(l)
+from json import*
+import os
+a=os.environ.get("MAKEFUN_INPUT_DIR")
+b=os.environ.get("MAKEFUN_OUTPUT_DIR")
+c,=os.listdir(a)
+n,*t=open(a+"/"+c)
+o=open(b+"/"+c[:-2]+"out","w")
+for w in map(loads,t):
  try:
-  for q in k:v=v[q]
- except:v=None
- print(json.dumps(v,ensure_ascii=0,separators=",:"),file=f)
+  for i in n[:-1].split("."):w=w[i]
+ except:w=None
+ print(dumps(w,ensure_ascii=0,separators=",:"),file=o)
